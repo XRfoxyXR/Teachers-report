@@ -1,0 +1,201 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Основное окно -->
+
+    <Style Selector="Window">
+
+        <Setter Property="Background"
+                Value="{DynamicResource AppBackgroundBrush}" />
+
+        <Setter Property="Foreground"
+                Value="{DynamicResource AppTextBrush}" />
+
+        <Setter Property="FontSize"
+                Value="14" />
+
+    </Style>
+
+    <!-- Главное меню -->
+
+    <Style Selector="Menu">
+
+        <Setter Property="Background"
+                Value="{DynamicResource AppSurfaceBrush}" />
+
+        <Setter Property="Padding"
+                Value="8,4" />
+
+    </Style>
+
+    <!-- Обычные кнопки -->
+
+    <Style Selector="Button">
+
+        <Setter Property="CornerRadius"
+                Value="6" />
+
+        <Setter Property="Padding"
+                Value="12,8" />
+
+        <Setter Property="MinHeight"
+                Value="34" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Center" />
+
+    </Style>
+
+    <!-- Основная акцентная кнопка -->
+
+    <Style Selector="Button.primary">
+
+        <Setter Property="Background"
+                Value="{DynamicResource AppAccentBrush}" />
+
+        <Setter Property="Foreground"
+                Value="{DynamicResource AppAccentForegroundBrush}" />
+
+        <Setter Property="BorderThickness"
+                Value="0" />
+
+        <Setter Property="FontWeight"
+                Value="SemiBold" />
+
+    </Style>
+
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+
+        <Setter Property="Background"
+                Value="{DynamicResource AppAccentHoverBrush}" />
+
+        <Setter Property="Foreground"
+                Value="{DynamicResource AppAccentForegroundBrush}" />
+
+    </Style>
+
+    <!-- Поля ввода -->
+
+    <Style Selector="TextBox">
+
+        <Setter Property="CornerRadius"
+                Value="6" />
+
+        <Setter Property="MinHeight"
+                Value="36" />
+
+    </Style>
+
+    <Style Selector="NumericUpDown">
+
+        <Setter Property="CornerRadius"
+                Value="6" />
+
+        <Setter Property="MinHeight"
+                Value="36" />
+
+    </Style>
+
+    <Style Selector="ComboBox">
+
+        <Setter Property="CornerRadius"
+                Value="6" />
+
+        <Setter Property="MinHeight"
+                Value="36" />
+
+    </Style>
+
+    <!-- Карточки -->
+
+    <Style Selector="Border.card">
+
+        <Setter Property="Background"
+                Value="{DynamicResource AppSurfaceBrush}" />
+
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource AppBorderBrush}" />
+
+        <Setter Property="BorderThickness"
+                Value="1" />
+
+        <Setter Property="CornerRadius"
+                Value="10" />
+
+        <Setter Property="Padding"
+                Value="16" />
+
+    </Style>
+
+    <!-- Заголовок страницы -->
+
+    <Style Selector="TextBlock.page-title">
+
+        <Setter Property="FontSize"
+                Value="26" />
+
+        <Setter Property="FontWeight"
+                Value="SemiBold" />
+
+    </Style>
+
+    <!-- Заголовок раздела -->
+
+    <Style Selector="TextBlock.section-title">
+
+        <Setter Property="FontSize"
+                Value="18" />
+
+        <Setter Property="FontWeight"
+                Value="SemiBold" />
+
+    </Style>
+
+    <!-- Второстепенный текст -->
+
+    <Style Selector="TextBlock.secondary">
+
+        <Setter Property="Foreground"
+                Value="{DynamicResource AppSecondaryTextBrush}" />
+
+        <Setter Property="FontSize"
+                Value="12" />
+
+    </Style>
+
+    <!-- Значения статистики -->
+
+    <Style Selector="TextBlock.metric">
+
+        <Setter Property="FontSize"
+                Value="26" />
+
+        <Setter Property="FontWeight"
+                Value="SemiBold" />
+
+    </Style>
+
+    <!-- Состояния -->
+
+    <Style Selector="TextBlock.success">
+
+        <Setter Property="Foreground"
+                Value="{DynamicResource AppSuccessBrush}" />
+
+    </Style>
+
+    <Style Selector="TextBlock.warning">
+
+        <Setter Property="Foreground"
+                Value="{DynamicResource AppWarningBrush}" />
+
+    </Style>
+
+    <Style Selector="TextBlock.error">
+
+        <Setter Property="Foreground"
+                Value="{DynamicResource AppErrorBrush}" />
+
+    </Style>
+
+</Styles>

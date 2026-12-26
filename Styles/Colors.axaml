@@ -1,0 +1,128 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.ThemeDictionaries>
+
+        <!-- Светлая тема -->
+
+        <ResourceDictionary x:Key="Light">
+
+            <!-- Основные цвета -->
+
+            <Color x:Key="SystemAccentColor">#5558CE</Color>
+
+            <SolidColorBrush x:Key="AppBackgroundBrush"
+                             Color="#F2F4F8" />
+
+            <SolidColorBrush x:Key="AppSurfaceBrush"
+                             Color="#FFFFFF" />
+
+            <SolidColorBrush x:Key="AppBorderBrush"
+                             Color="#DCE1EA" />
+
+            <!-- Текст -->
+
+            <SolidColorBrush x:Key="AppTextBrush"
+                             Color="#202331" />
+
+            <SolidColorBrush x:Key="AppSecondaryTextBrush"
+                             Color="#697386" />
+
+            <!-- Акцентные цвета -->
+
+            <SolidColorBrush x:Key="AppAccentBrush"
+                             Color="#5558CE" />
+
+            <SolidColorBrush x:Key="AppAccentHoverBrush"
+                             Color="#4649BA" />
+
+            <SolidColorBrush x:Key="AppAccentForegroundBrush"
+                             Color="#FFFFFF" />
+
+            <!-- Таблица -->
+
+            <SolidColorBrush x:Key="AppSelectionBrush"
+                             Color="#E8E9FF" />
+
+            <SolidColorBrush x:Key="AppTableHeaderBrush"
+                             Color="#EDF0F6" />
+
+            <SolidColorBrush x:Key="AppCalculatedCellBrush"
+                             Color="#F5F6FA" />
+
+            <!-- Состояния -->
+
+            <SolidColorBrush x:Key="AppSuccessBrush"
+                             Color="#15803D" />
+
+            <SolidColorBrush x:Key="AppWarningBrush"
+                             Color="#B45309" />
+
+            <SolidColorBrush x:Key="AppErrorBrush"
+                             Color="#DC2626" />
+
+        </ResourceDictionary>
+
+        <!-- Тёмная тема -->
+
+        <ResourceDictionary x:Key="Dark">
+
+            <!-- Основные цвета -->
+
+            <Color x:Key="SystemAccentColor">#818CF8</Color>
+
+            <SolidColorBrush x:Key="AppBackgroundBrush"
+                             Color="#181B23" />
+
+            <SolidColorBrush x:Key="AppSurfaceBrush"
+                             Color="#222630" />
+
+            <SolidColorBrush x:Key="AppBorderBrush"
+                             Color="#363C4B" />
+
+            <!-- Текст -->
+
+            <SolidColorBrush x:Key="AppTextBrush"
+                             Color="#F1F3F9" />
+
+            <SolidColorBrush x:Key="AppSecondaryTextBrush"
+                             Color="#A0A8BA" />
+
+            <!-- Акцентные цвета -->
+
+            <SolidColorBrush x:Key="AppAccentBrush"
+                             Color="#818CF8" />
+
+            <SolidColorBrush x:Key="AppAccentHoverBrush"
+                             Color="#A5B4FC" />
+
+            <SolidColorBrush x:Key="AppAccentForegroundBrush"
+                             Color="#181B23" />
+
+            <!-- Таблица -->
+
+            <SolidColorBrush x:Key="AppSelectionBrush"
+                             Color="#303452" />
+
+            <SolidColorBrush x:Key="AppTableHeaderBrush"
+                             Color="#292E3A" />
+
+            <SolidColorBrush x:Key="AppCalculatedCellBrush"
+                             Color="#262A35" />
+
+            <!-- Состояния -->
+
+            <SolidColorBrush x:Key="AppSuccessBrush"
+                             Color="#4ADE80" />
+
+            <SolidColorBrush x:Key="AppWarningBrush"
+                             Color="#FBBF24" />
+
+            <SolidColorBrush x:Key="AppErrorBrush"
+                             Color="#F87171" />
+
+        </ResourceDictionary>
+
+    </ResourceDictionary.ThemeDictionaries>
+
+</ResourceDictionary>

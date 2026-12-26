@@ -1,0 +1,238 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Основная таблица -->
+
+    <Style Selector="DataGrid">
+
+        <Setter Property="Background"
+                Value="{DynamicResource AppSurfaceBrush}" />
+
+        <Setter Property="Foreground"
+                Value="{DynamicResource AppTextBrush}" />
+
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource AppBorderBrush}" />
+
+        <Setter Property="BorderThickness"
+                Value="1" />
+
+        <Setter Property="RowBackground"
+                Value="{DynamicResource AppSurfaceBrush}" />
+
+        <Setter Property="HorizontalGridLinesBrush"
+                Value="{DynamicResource AppBorderBrush}" />
+
+        <Setter Property="VerticalGridLinesBrush"
+                Value="{DynamicResource AppBorderBrush}" />
+
+        <Setter Property="FontSize"
+                Value="13" />
+
+        <Setter Property="RowHeight"
+                Value="NaN" />
+
+        <Setter Property="ColumnHeaderHeight"
+                Value="42" />
+
+        <Setter Property="GridLinesVisibility"
+                Value="All" />
+
+    </Style>
+
+    <!-- Заголовки столбцов -->
+
+    <Style Selector="DataGridColumnHeader">
+
+        <Setter Property="Background"
+                Value="{DynamicResource AppTableHeaderBrush}" />
+
+        <Setter Property="Foreground"
+                Value="{DynamicResource AppTextBrush}" />
+
+        <Setter Property="FontWeight"
+                Value="SemiBold" />
+
+        <Setter Property="FontSize"
+                Value="12" />
+
+        <Setter Property="HorizontalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+        <Setter Property="Padding"
+                Value="6,4" />
+
+    </Style>
+
+    <!-- Обычные ячейки -->
+
+    <Style Selector="DataGridCell">
+
+        <Setter Property="Foreground"
+                Value="{DynamicResource AppTextBrush}" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+    </Style>
+
+    <!-- Чередование фона строк -->
+
+    <Style Selector="DataGridRow:nth-child(even)">
+
+        <Setter Property="Background"
+                Value="{DynamicResource AppCalculatedCellBrush}" />
+
+    </Style>
+
+    <!-- Выбранная строка -->
+
+    <Style Selector="DataGridRow:selected">
+
+        <Setter Property="Background"
+                Value="{DynamicResource AppSelectionBrush}" />
+
+        <Setter Property="Foreground"
+                Value="{DynamicResource AppTextBrush}" />
+
+    </Style>
+
+    <Style Selector="DataGridRow:selected DataGridCell">
+
+        <Setter Property="Background"
+                Value="{DynamicResource AppSelectionBrush}" />
+
+        <Setter Property="Foreground"
+                Value="{DynamicResource AppTextBrush}" />
+
+    </Style>
+
+    <!-- Числовые ячейки -->
+
+    <Style Selector="TextBlock.numeric-cell">
+
+        <Setter Property="TextAlignment"
+                Value="Center" />
+
+        <Setter Property="HorizontalAlignment"
+                Value="Stretch" />
+
+        <Setter Property="VerticalAlignment"
+                Value="Center" />
+
+    </Style>
+
+    <!-- Расчётные ячейки -->
+
+    <Style Selector="TextBlock.calculated-cell">
+
+        <Setter Property="Foreground"
+                Value="{DynamicResource AppSecondaryTextBrush}" />
+
+        <Setter Property="TextAlignment"
+                Value="Center" />
+
+        <Setter Property="HorizontalAlignment"
+                Value="Stretch" />
+
+        <Setter Property="VerticalAlignment"
+                Value="Center" />
+
+    </Style>
+
+    <!-- Основные показатели -->
+
+    <Style Selector="TextBlock.metric-cell">
+
+        <Setter Property="Foreground"
+                Value="{DynamicResource AppAccentBrush}" />
+
+        <Setter Property="TextAlignment"
+                Value="Center" />
+
+        <Setter Property="HorizontalAlignment"
+                Value="Stretch" />
+
+        <Setter Property="VerticalAlignment"
+                Value="Center" />
+
+        <Setter Property="FontWeight"
+                Value="SemiBold" />
+
+    </Style>
+
+    <!-- Редактирование ячеек -->
+
+    <Style Selector="DataGridCell TextBox">
+
+        <Setter Property="CornerRadius"
+                Value="0" />
+
+        <Setter Property="MinHeight"
+                Value="0" />
+
+        <Setter Property="Padding"
+                Value="4,2" />
+
+        <Setter Property="FontSize"
+                Value="13" />
+
+    </Style>
+
+    <!-- Редактирование числовых значений -->
+
+    <Style Selector="TextBox.numeric-editor">
+
+        <Setter Property="TextAlignment"
+                Value="Center" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+    </Style>
+
+    <!-- Минимальная высота строки -->
+
+    <Style Selector="DataGridRow">
+
+        <Setter Property="MinHeight"
+                Value="34" />
+
+        </Style>
+
+        <!-- Многострочные текстовые ячейки -->
+
+    <Style Selector="TextBlock.multiline-cell">
+
+        <Setter Property="TextWrapping"
+                Value="Wrap" />
+
+        <Setter Property="VerticalAlignment"
+                Value="Center" />
+
+        <Setter Property="Margin"
+                Value="6,5" />
+
+        </Style>
+
+        <!-- Редактирование многострочного текста -->
+
+    <Style Selector="TextBox.multiline-editor">
+
+        <Setter Property="AcceptsReturn"
+                Value="True" />
+
+        <Setter Property="TextWrapping"
+                Value="Wrap" />
+
+        <Setter Property="VerticalContentAlignment"
+                Value="Top" />
+
+        <Setter Property="Padding"
+                Value="6,5" />
+    </Style>
+
+</Styles>
