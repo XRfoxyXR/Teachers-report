@@ -84,6 +84,12 @@
 
             <MenuItem Header="Справка">
 
+                <MenuItem x:Name="CheckUpdatesMenuItem"
+                        Header="Проверить обновления"
+                        Click="CheckUpdates_Click" />
+
+                <Separator />
+
                 <MenuItem Header="О программе"
                         Click="About_Click" />
 

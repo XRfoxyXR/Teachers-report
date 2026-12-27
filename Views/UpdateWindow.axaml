@@ -1,0 +1,89 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Teachers_report.Views.UpdateWindow"
+        Title="Обновления"
+        Icon="/Assets/icon.png"
+        Width="440"
+        SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+
+    <StackPanel Margin="28" Spacing="18">
+
+        <Image Source="/Assets/logo.png"
+               Width="96"
+               Height="96"
+               HorizontalAlignment="Center" />
+
+        <StackPanel Spacing="8">
+
+            <TextBlock x:Name="StatusTitle"
+                       FontSize="22"
+                       FontWeight="SemiBold"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap" />
+
+            <TextBlock x:Name="StatusDescription"
+                       FontSize="14"
+                       Opacity="0.75"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap" />
+
+        </StackPanel>
+
+        <Separator />
+
+        <Grid ColumnDefinitions="*,Auto"
+              RowDefinitions="Auto,Auto"
+              RowSpacing="12">
+
+            <TextBlock Text="Текущая версия"
+                       Opacity="0.7" />
+
+            <TextBlock x:Name="CurrentVersionText"
+                       Grid.Column="1"
+                       FontWeight="SemiBold" />
+
+            <TextBlock x:Name="LatestVersionLabel"
+                       Grid.Row="1"
+                       Text="Доступная версия"
+                       Opacity="0.7" />
+
+            <TextBlock x:Name="LatestVersionText"
+                       Grid.Row="1"
+                       Grid.Column="1"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource AppAccentBrush}" />
+
+        </Grid>
+
+        <TextBlock x:Name="ErrorText"
+                   IsVisible="False"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center" />
+
+        <Separator />
+
+        <Grid ColumnDefinitions="*,*"
+              ColumnSpacing="12">
+
+            <Button x:Name="CloseButton"
+                    Content="Закрыть"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Click="Close_Click" />
+
+            <Button x:Name="DownloadButton"
+                    Grid.Column="1"
+                    Classes="primary"
+                    Content="Открыть GitHub"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Click="Download_Click" />
+
+        </Grid>
+
+    </StackPanel>
+
+</Window>

@@ -24,6 +24,8 @@ public partial class MainWindow : Window
 
     private bool allowClose;
 
+    private bool _isCheckingUpdates;
+
     private MainWindowViewModel? ViewModel =>
         DataContext as MainWindowViewModel;
 
@@ -66,6 +68,8 @@ public partial class MainWindow : Window
         DataContextChanged += OnDataContextChanged;
 
         Closing += OnWindowClosing;
+
+        Opened += CheckUpdatesOnStartup;
 
         ObserveViewModel();
     }
@@ -660,7 +664,100 @@ public partial class MainWindow : Window
                 : string.Empty;
 
         Title =
-            $"Teachers-report — {fileName}{dirtyMarker}";
+            $"Отчёт преподавателя — {fileName}{dirtyMarker}";
+    }
+
+
+    // Автоматическая проверка обновлений при запуске
+
+    private async void CheckUpdatesOnStartup(
+        object? sender,
+        EventArgs e)
+    {
+        Opened -= CheckUpdatesOnStartup;
+
+        await Task.Delay(3000);
+
+        if (!IsVisible)
+            return;
+
+        await CheckForUpdatesAsync(false);
+    }
+
+
+    // Ручная проверка обновлений
+
+    private async void CheckUpdates_Click(
+        object? sender,
+        RoutedEventArgs e)
+    {
+        await CheckForUpdatesAsync(true);
+    }
+
+
+    // Общая логика проверки обновлений
+
+    private async Task CheckForUpdatesAsync(
+        bool manualCheck)
+    {
+        if (_isCheckingUpdates)
+            return;
+
+        _isCheckingUpdates = true;
+
+        CheckUpdatesMenuItem.IsEnabled = false;
+
+        CheckUpdatesMenuItem.Header =
+            "Проверка обновлений...";
+
+        try
+        {
+            var result =
+                await UpdateService.CheckAsync();
+
+            if (!IsVisible)
+                return;
+
+            if (!manualCheck &&
+                result.Status != UpdateStatus.UpdateAvailable)
+            {
+                return;
+            }
+
+            var window = new UpdateWindow(result);
+
+            await window.ShowDialog(this);
+        }
+        catch (Exception exception)
+        {
+            if (manualCheck && IsVisible)
+            {
+                await ShowErrorAsync(
+                    "Не удалось проверить наличие обновлений.\n\n" +
+                    exception.Message);
+            }
+        }
+        finally
+        {
+            _isCheckingUpdates = false;
+
+            CheckUpdatesMenuItem.IsEnabled = true;
+
+            CheckUpdatesMenuItem.Header =
+                "Проверить обновления";
+        }
+    }
+
+
+    // О программе
+
+    private async void About_Click(
+        object? sender,
+        RoutedEventArgs e)
+    {
+        var window = new AboutWindow();
+
+        await window.ShowDialog(this);
     }
 
 
@@ -709,12 +806,5 @@ public partial class MainWindow : Window
         RoutedEventArgs e)
     {
         Close();
-    }
-
-    private async void About_Click(object? sender, RoutedEventArgs e)
-    {
-        var window = new AboutWindow();
-
-        await window.ShowDialog(this);
     }
 }
