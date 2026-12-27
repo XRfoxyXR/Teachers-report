@@ -710,4 +710,11 @@ public partial class MainWindow : Window
     {
         Close();
     }
+
+    private async void About_Click(object? sender, RoutedEventArgs e)
+    {
+        var window = new AboutWindow();
+
+        await window.ShowDialog(this);
+    }
 }

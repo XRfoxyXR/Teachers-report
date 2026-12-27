@@ -1,0 +1,85 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Teachers_report.Views.AboutWindow"
+        Title="О программе"
+        Icon="/Assets/icon.png"
+        Width="420"
+        SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+
+    <StackPanel Margin="28" Spacing="16">
+
+        <Image Source="/Assets/logo.png"
+               Width="120"
+               Height="120"
+               HorizontalAlignment="Center" />
+
+        <StackPanel Spacing="6">
+
+            <TextBlock Text="Отчёт преподавателя"
+                       FontSize="24"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center" />
+
+            <TextBlock x:Name="VersionText"
+                       FontSize="14"
+                       Opacity="0.7"
+                       HorizontalAlignment="Center" />
+
+        </StackPanel>
+
+        <TextBlock Text="Генератор семестровых отчётов преподавателя"
+                   TextAlignment="Center"
+                   TextWrapping="Wrap" />
+
+        <Separator />
+
+        <Grid ColumnDefinitions="*,Auto"
+              RowDefinitions="Auto,Auto"
+              RowSpacing="10">
+
+            <TextBlock Text="Разработчик" Opacity="0.7" />
+
+            <TextBlock Grid.Column="1"
+                       Text="XRfoxyXR"
+                       FontWeight="SemiBold" />
+
+            <TextBlock Grid.Row="1"
+                       Text="Лицензия"
+                       Opacity="0.7" />
+
+            <TextBlock Grid.Row="1"
+                       Grid.Column="1"
+                       Text="MIT"
+                       FontWeight="SemiBold" />
+
+        </Grid>
+
+        <TextBlock Text="© 2026 XRfoxyXR"
+                   FontSize="12"
+                   Opacity="0.6"
+                   HorizontalAlignment="Center" />
+
+        <Separator />
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+            <Button Content="GitHub"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Click="GitHub_Click" />
+
+            <Button Grid.Column="1"
+                    Classes="primary"
+                    Content="Закрыть"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Click="Close_Click" />
+
+        </Grid>
+
+    </StackPanel>
+
+</Window>
