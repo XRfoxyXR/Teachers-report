@@ -35,9 +35,6 @@ public partial class ReportRowViewModel : ViewModelBase
     [ObservableProperty]
     private int grade2;
 
-    [ObservableProperty]
-    private int notAttestedCount;
-
     // Списки студентов
 
     [ObservableProperty]
@@ -64,10 +61,6 @@ public partial class ReportRowViewModel : ViewModelBase
         CalculationService.CalculatePercentage(
             Grade2, StudentCount);
 
-    public double NotAttestedPercentage =>
-        CalculationService.CalculatePercentage(
-            NotAttestedCount, StudentCount);
-
     // Вычисляемые показатели
 
     public double Performance =>
@@ -82,20 +75,17 @@ public partial class ReportRowViewModel : ViewModelBase
     public int AttestedCount =>
         CalculationService.CalculateAttestedCount(ToModel());
 
-    public int AccountedCount =>
-        CalculationService.CalculateAccountedCount(ToModel());
-
     // Предупреждения
 
     public int RemainingCount =>
-        StudentCount - AccountedCount;
+        StudentCount - AttestedCount;
 
     public bool HasWarning =>
         RemainingCount > 0;
 
     public string WarningMessage =>
         HasWarning
-            ? $"Не учтено студентов: {RemainingCount}."
+            ? $"Не хватает оценок: {RemainingCount}."
             : string.Empty;
 
     // Валидация
@@ -125,8 +115,6 @@ public partial class ReportRowViewModel : ViewModelBase
             Grade3 = Grade3,
             Grade2 = Grade2,
 
-            NotAttestedCount = NotAttestedCount,
-
             FailedStudents = FailedStudents,
             NotAttestedStudents = NotAttestedStudents
         };
@@ -148,8 +136,6 @@ public partial class ReportRowViewModel : ViewModelBase
             Grade3 = row.Grade3,
             Grade2 = row.Grade2,
 
-            NotAttestedCount = row.NotAttestedCount,
-
             FailedStudents =
                 row.FailedStudents ?? string.Empty,
 
@@ -166,14 +152,12 @@ public partial class ReportRowViewModel : ViewModelBase
         OnPropertyChanged(nameof(Grade4Percentage));
         OnPropertyChanged(nameof(Grade3Percentage));
         OnPropertyChanged(nameof(Grade2Percentage));
-        OnPropertyChanged(nameof(NotAttestedPercentage));
 
         OnPropertyChanged(nameof(Performance));
         OnPropertyChanged(nameof(Quality));
         OnPropertyChanged(nameof(AverageGrade));
 
         OnPropertyChanged(nameof(AttestedCount));
-        OnPropertyChanged(nameof(AccountedCount));
 
         OnPropertyChanged(nameof(RemainingCount));
         OnPropertyChanged(nameof(HasWarning));
@@ -217,8 +201,5 @@ public partial class ReportRowViewModel : ViewModelBase
         => RefreshCalculatedProperties();
 
     partial void OnGrade2Changed(int value)
-        => RefreshCalculatedProperties();
-
-    partial void OnNotAttestedCountChanged(int value)
         => RefreshCalculatedProperties();
 }

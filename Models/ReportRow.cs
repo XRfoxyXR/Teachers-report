@@ -20,9 +20,6 @@ public class ReportRow
     public int Grade3 { get; set; }
     public int Grade2 { get; set; }
 
-    // Количество неаттестованных
-    public int NotAttestedCount { get; set; }
-
     // Фамилии неуспевающих
     public string FailedStudents { get; set; } = string.Empty;
 

@@ -31,8 +31,7 @@ public static class ValidationService
         if (row.Grade5 < 0 ||
             row.Grade4 < 0 ||
             row.Grade3 < 0 ||
-            row.Grade2 < 0 ||
-            row.NotAttestedCount < 0)
+            row.Grade2 < 0)
         {
             errors.Add(
                 "Количество оценок не может быть отрицательным.");
@@ -40,14 +39,14 @@ public static class ValidationService
 
         // Проверка превышения количества студентов
 
-        int accountedCount =
-            CalculationService.CalculateAccountedCount(row);
+        int gradeCount =
+            CalculationService.CalculateAttestedCount(row);
 
-        if (accountedCount > row.StudentCount)
+        if (gradeCount > row.StudentCount)
         {
             errors.Add(
-                $"Учтено студентов: {accountedCount} " +
-                $"при общем количестве {row.StudentCount}."
+                $"Выставлено оценок: {gradeCount} " +
+                $"при количестве студентов {row.StudentCount}."
             );
         }
 

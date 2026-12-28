@@ -23,13 +23,6 @@ public static class CalculationService
                row.Grade2;
     }
 
-    // Общее количество учтённых студентов
-    public static int CalculateAccountedCount(ReportRow row)
-    {
-        return CalculateAttestedCount(row) +
-               row.NotAttestedCount;
-    }
-
     // Успеваемость
     public static double CalculatePerformance(ReportRow row)
     {
@@ -79,9 +72,6 @@ public static class CalculationService
             Grade4 = rows.Sum(row => row.Grade4),
             Grade3 = rows.Sum(row => row.Grade3),
             Grade2 = rows.Sum(row => row.Grade2),
-
-            NotAttestedCount = rows.Sum(
-                row => row.NotAttestedCount),
 
             Performance = rows.Average(
                 row => CalculatePerformance(row)),

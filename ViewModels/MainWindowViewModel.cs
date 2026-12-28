@@ -212,7 +212,6 @@ public partial class MainWindowViewModel : ViewModelBase
             nameof(ReportRowViewModel.Grade4) or
             nameof(ReportRowViewModel.Grade3) or
             nameof(ReportRowViewModel.Grade2) or
-            nameof(ReportRowViewModel.NotAttestedCount) or
             nameof(ReportRowViewModel.FailedStudents) or
             nameof(ReportRowViewModel.NotAttestedStudents))
         {

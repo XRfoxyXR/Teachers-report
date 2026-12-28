@@ -11,9 +11,6 @@ public class ReportSummary
     public int Grade3 { get; set; }
     public int Grade2 { get; set; }
 
-    // Общее количество неаттестованных
-    public int NotAttestedCount { get; set; }
-
     // Итоговая успеваемость
     public double Performance { get; set; }
 

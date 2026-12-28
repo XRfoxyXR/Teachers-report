@@ -203,12 +203,22 @@
                       FrozenColumnCount="2"
                       ColumnHeaderHeight="38">
 
+                <!-- Сортировка отключена, место под её значок не требуется. -->
+                <DataGrid.Resources>
+                    <x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>
+                </DataGrid.Resources>
+
                 <DataGrid.Styles>
                     <Style Selector="DataGridColumnHeader">
                         <Setter Property="Padding" Value="2,3" />
                         <Setter Property="HorizontalContentAlignment" Value="Center" />
                     </Style>
+                    <Style Selector="DataGridColumnHeader /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="HorizontalContentAlignment" Value="Center" />
+                    </Style>
                     <Style Selector="DataGridCell TextBlock">
+                        <Setter Property="HorizontalAlignment" Value="Stretch" />
+                        <Setter Property="TextAlignment" Value="Center" />
                         <Setter Property="TextWrapping" Value="Wrap" />
                         <Setter Property="VerticalAlignment" Value="Center" />
                         <Setter Property="Margin" Value="5,4" />
@@ -216,6 +226,22 @@
                     </Style>
                     <Style Selector="DataGridCell TextBox">
                         <Setter Property="TextWrapping" Value="Wrap" />
+                    </Style>
+                    <Style Selector="DataGridCell.numeric-cell TextBox">
+                        <Setter Property="TextAlignment" Value="Center" />
+                    </Style>
+                    <Style Selector="DataGridCell.multiline-cell TextBlock">
+                        <Setter Property="TextAlignment" Value="Left" />
+                    </Style>
+                    <Style Selector="DataGridCell.multiline-cell TextBox">
+                        <Setter Property="TextAlignment" Value="Left" />
+                    </Style>
+                    <Style Selector="DataGridCell.calculated-cell TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource AppAccentBrush}" />
+                    </Style>
+                    <Style Selector="DataGridCell.metric-cell TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource AppAccentBrush}" />
+                        <Setter Property="FontWeight" Value="SemiBold" />
                     </Style>
                 </DataGrid.Styles>
 
