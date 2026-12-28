@@ -81,6 +81,10 @@ public static class PdfExportService
 
         QuestPDF.Settings.UseSystemFonts = false;
 
+        QuestPDF.Settings.ThrowOnMissingFontFamilies = false;
+
+        QuestPDF.Settings.ThrowOnMissingTextGlyphs = true;
+
         RegisterFont("LiberationSerif-Regular.ttf");
         RegisterFont("LiberationSerif-Bold.ttf");
         RegisterFont("LiberationSerif-Italic.ttf");
