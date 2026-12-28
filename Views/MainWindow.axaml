@@ -97,7 +97,6 @@
 
         </Menu>
 
-
         <!-- Сведения об отчёте -->
 
         <Border Grid.Row="1"
@@ -106,10 +105,7 @@
 
             <StackPanel Spacing="12">
 
-                <TextBlock Text="Сведения об отчёте"
-                           Classes="section-title" />
-
-                <Grid ColumnDefinitions="2*,*,*"
+                <Grid ColumnDefinitions="*,180,130"
                       ColumnSpacing="16">
 
                     <!-- ФИО преподавателя -->
@@ -160,7 +156,6 @@
 
         </Border>
 
-
         <!-- Таблица дисциплин и групп -->
 
         <Grid Grid.Row="2"
@@ -193,7 +188,6 @@
 
             </Grid>
 
-
             <!-- Основная таблица -->
 
             <DataGrid Grid.Row="1"
@@ -205,164 +199,170 @@
                       CanUserReorderColumns="True"
                       CanUserSortColumns="False"
                       SelectionMode="Single"
-                      HeadersVisibility="All">
+                      HeadersVisibility="Column"
+                      FrozenColumnCount="2"
+                      ColumnHeaderHeight="38">
+
+                <DataGrid.Styles>
+                    <Style Selector="DataGridColumnHeader">
+                        <Setter Property="Padding" Value="2,3" />
+                        <Setter Property="HorizontalContentAlignment" Value="Center" />
+                    </Style>
+                    <Style Selector="DataGridCell TextBlock">
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="Margin" Value="5,4" />
+                        <Setter Property="FontSize" Value="13" />
+                    </Style>
+                    <Style Selector="DataGridCell TextBox">
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                    </Style>
+                </DataGrid.Styles>
 
                 <DataGrid.Columns>
-
-                    <!-- Основные сведения -->
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
                         Header="Дисциплина"
                         Binding="{Binding Subject, Mode=TwoWay}"
                         CellStyleClasses="multiline-cell"
-                        Width="240" />
+                        Width="1.25*"
+                        MinWidth="230" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
                         Header="Группа"
                         Binding="{Binding Group, Mode=TwoWay}"
                         CellStyleClasses="numeric-cell"
-                        Width="100" />
+                        Width="96"
+                        MinWidth="96" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
                         Header="Курс"
                         Binding="{Binding Course, Mode=TwoWay}"
                         CellStyleClasses="numeric-cell"
-                        Width="65" />
+                        Width="74"
+                        MinWidth="74" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
                         Header="Студентов"
                         Binding="{Binding StudentCount, Mode=TwoWay}"
                         CellStyleClasses="numeric-cell"
-                        Width="95" />
-
-
-                    <!-- Количество оценок -->
+                        Width="112"
+                        MinWidth="112" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
                         Header="5"
                         Binding="{Binding Grade5, Mode=TwoWay}"
                         CellStyleClasses="numeric-cell"
-                        Width="50" />
+                        Width="60"
+                        MinWidth="60" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
                         Header="4"
                         Binding="{Binding Grade4, Mode=TwoWay}"
                         CellStyleClasses="numeric-cell"
-                        Width="50" />
+                        Width="60"
+                        MinWidth="60" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
                         Header="3"
                         Binding="{Binding Grade3, Mode=TwoWay}"
                         CellStyleClasses="numeric-cell"
-                        Width="50" />
+                        Width="60"
+                        MinWidth="60" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
                         Header="2"
                         Binding="{Binding Grade2, Mode=TwoWay}"
                         CellStyleClasses="numeric-cell"
-                        Width="50" />
-
-                    <DataGridTextColumn
-                        x:DataType="vm:ReportRowViewModel"
-                        Header="Н/А"
-                        Binding="{Binding NotAttestedCount, Mode=TwoWay}"
-                        CellStyleClasses="numeric-cell"
-                        Width="60" />
-
-
-                    <!-- Процентные показатели -->
+                        Width="60"
+                        MinWidth="60" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
                         Header="5 (%)"
-                        Binding="{Binding Grade5Percentage, Mode=OneWay, StringFormat='{}{0:F2}'}"
+                        Binding="{Binding Grade5Percentage, Mode=OneWay, StringFormat='{}{0:0}%'}"
                         CellStyleClasses="calculated-cell"
                         IsReadOnly="True"
-                        Width="75" />
+                        Width="78"
+                        MinWidth="78" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
                         Header="4 (%)"
-                        Binding="{Binding Grade4Percentage, Mode=OneWay, StringFormat='{}{0:F2}'}"
+                        Binding="{Binding Grade4Percentage, Mode=OneWay, StringFormat='{}{0:0}%'}"
                         CellStyleClasses="calculated-cell"
                         IsReadOnly="True"
-                        Width="75" />
+                        Width="78"
+                        MinWidth="78" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
                         Header="3 (%)"
-                        Binding="{Binding Grade3Percentage, Mode=OneWay, StringFormat='{}{0:F2}'}"
+                        Binding="{Binding Grade3Percentage, Mode=OneWay, StringFormat='{}{0:0}%'}"
                         CellStyleClasses="calculated-cell"
                         IsReadOnly="True"
-                        Width="75" />
+                        Width="78"
+                        MinWidth="78" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
                         Header="2 (%)"
-                        Binding="{Binding Grade2Percentage, Mode=OneWay, StringFormat='{}{0:F2}'}"
+                        Binding="{Binding Grade2Percentage, Mode=OneWay, StringFormat='{}{0:0}%'}"
                         CellStyleClasses="calculated-cell"
                         IsReadOnly="True"
-                        Width="75" />
+                        Width="78"
+                        MinWidth="78" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
-                        Header="Н/А (%)"
-                        Binding="{Binding NotAttestedPercentage, Mode=OneWay, StringFormat='{}{0:F2}'}"
-                        CellStyleClasses="calculated-cell"
-                        IsReadOnly="True"
-                        Width="85" />
-
-
-                    <!-- Основные расчётные показатели -->
-
-                    <DataGridTextColumn
-                        x:DataType="vm:ReportRowViewModel"
-                        Header="Успеваемость (%)"
-                        Binding="{Binding Performance, Mode=OneWay, StringFormat='{}{0:F2}'}"
+                        Header="Успеваемость"
+                        Binding="{Binding Performance, Mode=OneWay, StringFormat='{}{0:0}%'}"
                         CellStyleClasses="metric-cell"
                         IsReadOnly="True"
-                        Width="150" />
+                        Width="140"
+                        MinWidth="140" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
-                        Header="Качество (%)"
-                        Binding="{Binding Quality, Mode=OneWay, StringFormat='{}{0:F2}'}"
+                        Header="Качество"
+                        Binding="{Binding Quality, Mode=OneWay, StringFormat='{}{0:0}%'}"
                         CellStyleClasses="metric-cell"
                         IsReadOnly="True"
-                        Width="125" />
+                        Width="112"
+                        MinWidth="112" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
-                        Header="Средний балл"
+                        Header="Ср. балл"
                         Binding="{Binding AverageGrade, Mode=OneWay, StringFormat='{}{0:F2}'}"
                         CellStyleClasses="metric-cell"
                         IsReadOnly="True"
-                        Width="120" />
-
-
-                    <!-- Списки студентов -->
+                        Width="106"
+                        MinWidth="106" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
-                        Header="Неуспевающие студенты"
+                        Header="Неуспевающие"
                         Binding="{Binding FailedStudents, Mode=TwoWay}"
                         CellStyleClasses="multiline-cell"
-                        Width="260" />
+                        Width="*"
+                        MinWidth="206" />
 
                     <DataGridTextColumn
                         x:DataType="vm:ReportRowViewModel"
-                        Header="Неаттестованные студенты"
+                        Header="Неаттестованные"
                         Binding="{Binding NotAttestedStudents, Mode=TwoWay}"
                         CellStyleClasses="multiline-cell"
-                        Width="260" />
+                        Width="*"
+                        MinWidth="210" />
 
                 </DataGrid.Columns>
 
@@ -370,17 +370,13 @@
 
         </Grid>
 
-
         <!-- Итоговые показатели -->
 
         <StackPanel Grid.Row="3"
                     Margin="12,0,12,12"
                     Spacing="10">
 
-            <TextBlock Text="Итоговые показатели отчёта"
-                       Classes="section-title" />
-
-            <Grid ColumnDefinitions="*,*,*,*"
+                <Grid ColumnDefinitions="*,*,*,*"
                   ColumnSpacing="10">
 
                 <!-- Количество студентов -->
@@ -410,7 +406,7 @@
                         <TextBlock Text="Успеваемость"
                                    Classes="secondary" />
 
-                        <TextBlock Text="{Binding Summary.Performance, StringFormat='{}{0:F2}%'}"
+                        <TextBlock Text="{Binding Summary.Performance, StringFormat='{}{0:0}%'}"
                                    Classes="metric" />
 
                     </StackPanel>
@@ -427,7 +423,7 @@
                         <TextBlock Text="Качество знаний"
                                    Classes="secondary" />
 
-                        <TextBlock Text="{Binding Summary.Quality, StringFormat='{}{0:F2}%'}"
+                        <TextBlock Text="{Binding Summary.Quality, StringFormat='{}{0:0}%'}"
                                    Classes="metric" />
 
                     </StackPanel>
@@ -453,13 +449,12 @@
 
             </Grid>
 
-
             <!-- Распределение оценок -->
 
             <Border Classes="card"
                     Padding="12">
 
-                <UniformGrid Columns="5">
+                <UniformGrid Columns="4">
 
                     <!-- Отлично -->
 
@@ -510,26 +505,11 @@
 
                     <StackPanel Spacing="4">
 
-                        <TextBlock Text="Неудовлетворительно (2)"
+                        <TextBlock Text="Неудовл. (2)"
                                    Classes="secondary"
                                    TextAlignment="Center" />
 
                         <TextBlock Text="{Binding Summary.Grade2}"
-                                   FontSize="20"
-                                   FontWeight="SemiBold"
-                                   TextAlignment="Center" />
-
-                    </StackPanel>
-
-                    <!-- Не аттестовано -->
-
-                    <StackPanel Spacing="4">
-
-                        <TextBlock Text="Не аттестовано"
-                                   Classes="secondary"
-                                   TextAlignment="Center" />
-
-                        <TextBlock Text="{Binding Summary.NotAttestedCount}"
                                    FontSize="20"
                                    FontWeight="SemiBold"
                                    TextAlignment="Center" />
@@ -541,7 +521,6 @@
             </Border>
 
         </StackPanel>
-
 
         <!-- Ошибки и предупреждения -->
 
@@ -601,7 +580,6 @@
 
         </ScrollViewer>
 
-
         <!-- Строка состояния -->
 
         <Border Grid.Row="5"
@@ -613,7 +591,7 @@
             <Grid ColumnDefinitions="*,2*,*">
 
                 <TextBlock Grid.Column="0"
-                           Text="Teachers-report"
+                           Text="Отчёт преподавателя"
                            Classes="secondary"
                            VerticalAlignment="Center" />
 
